@@ -22,12 +22,14 @@
 git clone https://github.com/coderlife-book/delux-m900-pro-battery
 cd delux-m900-pro-battery
 ./build.sh
-open MouseBattery.app
+open /Applications/MouseBattery.app
 ```
+
+`build.sh` 直接编译并安装到 `/Applications`。
 
 ### 下载预编译版
 
-[下载 v1.1.0（Apple Silicon，macOS 13+）](https://github.com/coderlife-book/delux-m900-pro-battery/releases/tag/v1.1.0)。解压后将 `MouseBattery.app` 拖入 `/Applications`。Intel Mac 可从源码编译。
+[下载 v1.1.1（Apple Silicon，macOS 13+）](https://github.com/coderlife-book/delux-m900-pro-battery/releases/tag/v1.1.1)。dmg 直接拖入「应用程序」，zip 解压后把 `MouseBattery.app` 拖入 `/Applications`。Intel Mac 可从源码编译。
 
 <details>
 <summary>首次打开时被 macOS 拦截</summary>
@@ -91,7 +93,7 @@ open /Applications/MouseBattery.app
 <details>
 <summary>开机自启</summary>
 
-在源码目录构建应用后执行。
+先 `./build.sh`，把生成的 `MouseBattery.app` 放进 `/Applications` 后执行。
 
 ```bash
 mkdir -p ~/Library/LaunchAgents
@@ -101,7 +103,7 @@ cat > ~/Library/LaunchAgents/local.mousebattery.plist <<EOF_PLIST
 <plist version="1.0"><dict>
   <key>Label</key><string>local.mousebattery</string>
   <key>ProgramArguments</key>
-  <array><string>$PWD/MouseBattery.app/Contents/MacOS/MouseBattery</string></array>
+  <array><string>/Applications/MouseBattery.app/Contents/MacOS/MouseBattery</string></array>
   <key>RunAtLoad</key><true/>
 </dict></plist>
 EOF_PLIST
@@ -139,7 +141,7 @@ MB_DEBUG=1 ./MouseBattery.app/Contents/MacOS/MouseBattery
 
 ## English
 
-MouseBattery is a macOS menu bar app that shows the battery level and charging state of the Delux M900 Pro wireless mouse, read from its 2.4G 8K receiver (`1d57:fa65`) over a reverse-engineered HID protocol. Read-only: it never writes to the device. While charging, the receiver reports a meaningless 100%, so the app shows the last known level instead. Apple Silicon, macOS 13+. Build from source with `./build.sh`, or grab a prebuilt zip from [Releases](https://github.com/coderlife-book/delux-m900-pro-battery/releases/latest).
+MouseBattery is a macOS menu bar app that shows the battery level and charging state of the Delux M900 Pro wireless mouse, read from its 2.4G 8K receiver (`1d57:fa65`) over a reverse-engineered HID protocol. Read-only: it never writes to the device. While charging, the receiver reports a meaningless 100%, so the app shows the last known level instead. Apple Silicon, macOS 13+. Build from source with `./build.sh`, or install the prebuilt dmg/zip from [Releases](https://github.com/coderlife-book/delux-m900-pro-battery/releases/latest).
 
 ## 许可证
 
